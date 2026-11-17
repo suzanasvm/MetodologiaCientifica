@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia de Artigo de Revisão Sistemática com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pr:#00703b;--prd:#003e20;--prc:#e8f5e9;--onprc:#003319;--bg:#fff;--s1:#f9fbf9;--s2:#f0f4f1;--s3:#e2eae3;--ink:#0f1715;--ink2:#4a5550;--ol:#cbd5ce;--wn:#fef3c7;--onwn:#78350f;--pu:#f3e8ff;--onpu:#5b21b6;--code:#0f1715;--oncode:#e8f5e9;--fh:'Public Sans',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pr:#4ade80;--prd:#bbf7d0;--prc:#12301f;--onprc:#d1fae5;--bg:#0b1210;--s1:#101a16;--s2:#16231d;--s3:#1f3128;--ink:#ecf3ef;--ink2:#a7b5ae;--ol:#2c4137;--wn:#3a2a08;--onwn:#fde68a;--pu:#2a1b4a;--onpu:#d8b4fe;--code:#050a08;--oncode:#d1fae5}}
+:root[data-theme="dark"]{--pr:#4ade80;--prd:#bbf7d0;--prc:#12301f;--onprc:#d1fae5;--bg:#0b1210;--s1:#101a16;--s2:#16231d;--s3:#1f3128;--ink:#ecf3ef;--ink2:#a7b5ae;--ol:#2c4137;--wn:#3a2a08;--onwn:#fde68a;--pu:#2a1b4a;--onpu:#d8b4fe;--code:#050a08;--oncode:#d1fae5}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(1rem,.95rem + .2vw,1.07rem)/1.68 var(--fh);overflow-x:clip}
+a{color:var(--pr);font-weight:600}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1400px;margin:0 auto}
+.side{background:var(--s1);border-right:1px solid var(--ol);padding:1.2rem 1rem;position:sticky;top:0;height:100vh;overflow-y:auto}
+.badge,.tag{display:inline-block;background:var(--prc);color:var(--onprc);font:700 .72rem var(--fm);padding:3px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em}
+.st{font-size:1.05rem;font-weight:800;color:var(--prd);margin:.4rem 0 .8rem;line-height:1.25;border-bottom:2px solid var(--pr);padding-bottom:.6rem}
+.prog{border:1px solid var(--ol);border-radius:6px;padding:.5rem .8rem;margin-bottom:.8rem;font:500 .75rem var(--fm)}
+.bar{height:8px;background:var(--s2);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--pr);transition:width .3s}
+.nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.nav a{display:block;padding:7px 10px;border-left:3px solid transparent;border-radius:6px;color:var(--ink2);text-decoration:none;font-size:.85rem}
+.nav a:hover{background:var(--s2)}.nav a.on{background:var(--prc);color:var(--onprc);border-left-color:var(--pr);font-weight:800}
+main{padding:2rem clamp(1rem,4vw,3.5rem);max-width:1000px;min-width:0}
+.hero{border-top:6px solid var(--pr);padding-top:1.2rem;margin-bottom:2.5rem}
+h1{font-size:clamp(2rem,1.5rem + 2.2vw,3rem);font-weight:900;line-height:1.15;letter-spacing:-.02em;margin:.6rem 0 1rem}
+h2{font-size:clamp(1.4rem,1.1rem + 1.1vw,1.9rem);font-weight:900;margin:.5rem 0;color:var(--prd)}
+.lead{color:var(--ink2);max-width:72ch}
+.rule{background:var(--prc);border-left:5px solid var(--pr);padding:1rem 1.3rem;border-radius:0 10px 10px 0;color:var(--onprc)}
+.sec{margin:0 0 3.5rem;padding-top:1.2rem;border-top:1px solid var(--ol);scroll-margin-top:1rem}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:.8rem 0}
+.chip{border:2px solid var(--pr);border-radius:9999px;padding:3px 14px;text-decoration:none;font-size:.88rem;box-shadow:0 2px 0 var(--pr)}.chip:hover{background:var(--prc)}
+.card{border:1px solid var(--ol);border-radius:10px;padding:1.1rem 1.2rem;margin:1.2rem 0;background:var(--s1)}
+.card h3{margin:0 0 .3rem;font-size:1.1rem}
+.warn{background:var(--wn);color:var(--onwn);border-left:5px solid #b45309;padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:.8rem 0;font-size:.95rem}
+label{display:block;font-weight:800;margin:.9rem 0 .2rem;font-size:.95rem}
+.hint{font-size:.85rem;color:var(--ink2);margin:0 0 .3rem}
+textarea,input[type=text],select{width:100%;font:inherit;font-size:.95rem;padding:.55rem .7rem;border:2px solid var(--ol);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+textarea:focus,input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #ffdd00;outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 1rem}
+.pbox{background:var(--code);border-radius:10px;overflow:hidden;margin:1rem 0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:.5rem .9rem;background:var(--pu);color:var(--onpu);font-size:.85rem}
+.cp{font:700 .75rem var(--fm);border:0;border-radius:6px;background:var(--pr);color:var(--bg);padding:6px 12px;cursor:pointer;box-shadow:0 3px 0 var(--prd)}
+pre{margin:0;padding:1rem;white-space:pre-wrap;word-break:break-word;font:500 .85rem/1.6 var(--fm);color:var(--oncode);max-height:380px;overflow:auto}
+.chk{display:grid;gap:6px;margin-top:1rem}.chk label{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:0;padding:.5rem .8rem;border:1px solid var(--ol);border-radius:6px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--pr);flex-shrink:0;margin-top:3px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{border:1px solid var(--ol);padding:6px;text-align:left}th{background:var(--s2);font-size:.85rem}
+td input,td select{padding:.35rem .5rem}
+.ex{border-left:5px solid var(--pr);background:var(--s2);padding:.7rem 1rem;border-radius:0 8px 8px 0;font-size:.95rem;margin:.8rem 0}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--ol)}.nav{flex-direction:row;overflow-x:auto}.nav a{white-space:nowrap}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<span class="badge">Revisão sistemática</span>
+<h2 class="st">Guia de Artigo de Revisão Sistemática com IA</h2>
+<div class="prog">Progresso: <span id="pt">0%</span><div class="bar"><i id="pf"></i></div></div>
+<ul class="nav" id="nav"></ul>
+</aside>
+<main>
+<header class="hero">
+<span class="tag">Passo a passo didático</span>
+<h1>Construa sua revisão sistemática com apoio de IA</h1>
+<p class="lead">Uma revisão sistemática responde a uma pergunta de pesquisa usando um método transparente: você define o recorte, busca com uma string registrada, seleciona os estudos por critérios e só depois escreve. Aqui você percorre o ciclo da pesquisa com IA em 8 etapas, com ferramentas, links e prompts prontos.</p>
+<div class="rule"><b>Regra de ouro:</b> a primeira versão é sua. A IA sugere, você confere. Nunca cite um estudo que você não abriu e leu, e declare o uso de IA no seu artigo.</div>
+</header>
+
+<section class="sec" id="s1" data-nav="01. Delimitar a pesquisa">
+<span class="tag">Delimitação</span>
+<h2>Ideias para delimitar a pesquisa</h2>
+<p class="lead">Um tema como “IA na educação” é amplo demais e traria milhares de estudos. Delimitar é responder: sobre quem, o que, em qual contexto e com qual desfecho. O formato PICo ajuda.</p>
+<div class="ex"><b>Exemplo didático.</b> População: professores do ensino básico. Interesse: uso de chatbots. Contexto: escolas públicas brasileiras. Desfecho: carga de trabalho percebida.</div>
+<label for="tema">Tema geral</label><input type="text" id="tema" data-k="tema" placeholder="Ex.: gamificação no ensino de lógica de programação">
+<div class="grid card">
+<div><label for="po">P: População ou problema</label><input type="text" id="po" data-k="po" placeholder="Quem ou o que é estudado"></div>
+<div><label for="in">I: Interesse ou fenômeno</label><input type="text" id="in" data-k="in" placeholder="O que você quer investigar"></div>
+<div><label for="co">Co: Contexto</label><input type="text" id="co" data-k="co" placeholder="Lugar, cenário, nível"></div>
+<div><label for="de">Desfecho (opcional)</label><input type="text" id="de" data-k="de" placeholder="O que se espera observar"></div>
+<div><label for="jan">Período e idiomas</label><input type="text" id="jan" data-k="jan" placeholder="Ex.: 2019 a 2026, português e inglês"></div>
+</div>
+<div class="pbox"><div class="ph"><b>Prompt para delimitar (ChatGPT, Gemini ou Claude)</b><button class="cp" data-c="pd">Copiar</button></div><pre id="pd" data-s="d" data-t="Atue como metodologista de revisão sistemática (PRISMA 2020).&#10;Tema: {tema}&#10;PICo: População {po}; Interesse {in}; Contexto {co}; Desfecho {de}.&#10;Período e idiomas: {jan}.&#10;Minha versão inicial da pergunta e da delimitação: {ini}&#10;&#10;1) Aponte se o escopo está amplo ou estreito demais e explique por quê.&#10;2) Sugira 5 formas de delimitar melhor (população, recorte temporal, contexto, tipo de estudo, desfecho).&#10;3) Proponha 3 versões da pergunta norteadora em formato PICo.&#10;4) Sugira critérios de inclusão e exclusão.&#10;Não invente referências."></pre></div>
+</section>
+
+<section class="sec" id="ex" data-nav="Exemplo guiado">
+<span class="tag">Modelo preenchido</span>
+<h2>Exemplo guiado: gamificação no ensino de lógica de programação</h2>
+<p class="lead">Primeiro, respire. Todo mundo que já escreveu um artigo começou sem saber como. Uma revisão sistemática parece um monstro, mas é só uma investigação organizada. Pense em um detetive: ele não inventa a resposta, ele sai coletando pistas de forma ordenada e conta ao leitor como fez isso, para que qualquer pessoa possa repetir o caminho. Seu trabalho é <b>buscar, selecionar, comparar e contar o que encontrou</b>. Você não precisa descobrir nada novo.</p>
+<div class="rule">Este exemplo usa o tema “gamificação no ensino de lógica de programação, para cursos de tecnologia”. Em cada campo você vê o texto, o raciocínio por trás dele e as perguntas que você deve se fazer.</div>
+
+<div class="card"><h3>Antes de tudo: o tema ainda está grande demais</h3>
+<p>Imagine que você quer pescar. “Gamificação na educação” é jogar a rede no oceano inteiro: vem peixe, bota velha e tubarão. Delimitar é escolher o lago onde você vai pescar.</p>
+<p><b>Conceito importante:</b> <i>gamificação</i> é usar elementos de jogo (pontos, fases, medalhas, ranking) em algo que não é um jogo, como uma aula. Já um <i>jogo educacional</i> é um jogo completo feito para ensinar. São coisas diferentes, e misturar as duas atrapalha a busca. Decida cedo qual delas entra.</p>
+<div class="ex"><b>Pergunte-se:</b> Eu quero estudar gamificação ou jogos completos? Para quem? Em qual nível de ensino? Em que período de tempo? Em quais idiomas?</div></div>
+
+<div class="card"><h3>Título</h3>
+<p>Você não precisa pensar nisso agora. Mas, para ter um norte, ficaria assim:</p>
+<div class="rule">Gamificação no ensino de lógica de programação em cursos de tecnologia: uma revisão sistemática da literatura</div>
+<p>Reparou? Ele diz o tema, o público e o tipo de trabalho. Quem lê já sabe o que vai encontrar.</p></div>
+
+<div class="card"><h3>Pergunta norteadora</h3>
+<p>Ela é a bússola do artigo. Todas as decisões seguintes se conectam a ela. Use o formato <b>PICo</b>, que funciona como uma receita com três ingredientes:</p>
+<p><b>P (População):</b> estudantes de cursos de tecnologia.<br><b>I (Interesse):</b> gamificação.<br><b>Co (Contexto):</b> ensino de lógica de programação.</p>
+<p>Misturando, e acrescentando o que você quer observar (o desfecho):</p>
+<div class="rule">Como a gamificação tem sido aplicada no ensino de lógica de programação em cursos de tecnologia e quais efeitos na aprendizagem e no engajamento dos estudantes são relatados na literatura?</div>
+<div class="ex"><b>Pergunte-se:</b> Minha pergunta cabe em uma frase? Dá para respondê-la lendo estudos, ou ela pede uma pesquisa de campo? Se eu entregasse essa pergunta a um colega, ele entenderia exatamente o que vou investigar?</div></div>
+
+<div class="card"><h3>Objetivo geral</h3>
+<p>Se a pergunta é “o que eu quero saber”, o objetivo é “o que eu vou fazer para saber”. Ele começa com um verbo no infinitivo:</p>
+<div class="rule">Analisar o que a literatura científica relata sobre o uso de gamificação no ensino de lógica de programação em cursos de tecnologia.</div></div>
+
+<div class="card"><h3>Objetivos específicos</h3>
+<p>Pense neles como os cômodos de uma casa: o objetivo geral é a casa, e cada específico é um cômodo que você precisa construir. Mais tarde, <b>cada um deles vira uma parte dos seus resultados</b>. Por isso, escreva apenas o que você consegue responder com os estudos:</p>
+<ol><li>Identificar os elementos de gamificação mais utilizados (pontos, medalhas, rankings, desafios).</li><li>Mapear os tipos de estudo, os contextos e os anos de publicação.</li><li>Descrever os efeitos relatados sobre aprendizagem e engajamento.</li><li>Apontar as limitações e as lacunas indicadas pelos estudos.</li></ol>
+<div class="ex"><b>Pergunte-se:</b> Para cada objetivo, eu sei em qual coluna da minha tabela de extração vou encontrar a resposta?</div></div>
+
+<div class="card"><h3>Principais resultados (aqui mora o perigo)</h3>
+<div class="warn">Este campo <b>só pode ser preenchido depois que você coletar e analisar os dados</b>. É como escrever a crítica de um filme antes de assistir. A IA pode até gerar números bonitos, mas eles seriam inventados, e isso é grave em pesquisa.</div>
+<p>Por isso, o que mostro aqui é só o <b>formato</b>, com colchetes que você preencherá com o que realmente encontrar:</p>
+<div class="rule">Foram identificados [N] estudos nas bases consultadas. Após a triagem, [N] atenderam aos critérios e foram incluídos. Os elementos mais frequentes foram [ELEMENTOS, com a contagem]. A maior parte dos estudos concentra-se em [CONTEXTO] e foi publicada entre [ANO] e [ANO].</div>
+<div class="ex"><b>Pergunte-se:</b> Esse número veio da minha tabela ou da minha cabeça? Estou só descrevendo o que os dados mostram, sem interpretar ainda?</div></div>
+
+<div class="card"><h3>Principais achados da discussão</h3>
+<p>Se os resultados dizem <b>o que</b> você encontrou, a discussão diz <b>o que isso significa</b>. É a hora de conversar com a literatura: concorda, discorda, surpreende? Também só se escreve no final, mas o esqueleto do raciocínio é este:</p>
+<div class="rule">Os estudos indicam que [PADRÃO QUE APARECEU], o que sugere [INTERPRETAÇÃO]. Observou-se, porém, que [LIMITAÇÃO OU CONTRADIÇÃO]. Futuras pesquisas podem [LACUNA].</div>
+<div class="ex"><b>Pergunte-se:</b> Os efeitos positivos aparecem em todos os estudos ou só em alguns? Os estudos medem a mesma coisa? O que ficou sem resposta?</div></div>
+
+<div class="card"><h3>Exemplo de string de busca</h3>
+<p>A string é a “frase mágica” que você digita nas bases de dados. Cada parêntese é um conceito. Os sinônimos se ligam por <b>OR</b> (qualquer um serve) e os conceitos se ligam por <b>AND</b> (todos precisam aparecer).</p>
+<div class="pbox"><div class="ph"><b>String de exemplo</b><button class="cp" data-c="exs">Copiar</button></div><pre id="exs">("gamificação" OR "gamification" OR "ludificação")
+AND ("lógica de programação" OR "programming logic" OR "introductory programming" OR "algorithms")
+AND ("ensino superior" OR "higher education" OR "undergraduate" OR "cursos de tecnologia")</pre></div>
+<p><b>Dica prática:</b> faça o teste dos <b>5 primeiros resultados</b>. Se eles tratarem do seu assunto, a string está no caminho. Se vier coisa estranha, ajuste os termos. Errar aqui é normal e faz parte do processo.</p></div>
+
+<div class="card"><h3>Exemplo de critérios de seleção</h3>
+<p>São as “regras do jogo” para decidir quem entra:</p>
+<p><b>Incluir:</b> estudos de 2019 a 2026, em português ou inglês, sobre gamificação no ensino de programação ou lógica em cursos de tecnologia.<br><b>Excluir:</b> estudos sobre jogos educacionais completos, sobre outras áreas, resumos sem texto completo e trabalhos duplicados.</p></div>
+
+<div class="rule"><b>Três lembretes para fechar.</b><br>1. Você não precisa saber tudo antes de começar. O método existe justamente para guiar você, passo a passo.<br>2. Use a IA como assistente, não como autora. Ela ajuda a organizar e a revisar, e você confere cada estudo, cada DOI e cada número.<br>3. Declare o uso de IA no artigo. Isso é transparência, e é bem visto.</div>
+</section>
+
+<template id="extra2">
+<div class="card"><h3>Construtor de string de busca</h3>
+<p class="hint">Cada bloco é um conceito. Escreva os sinônimos separados por vírgula. Dentro do bloco eles se ligam por OR, e os blocos se ligam por AND.</p>
+<div class="grid">
+<div><label for="b1">Bloco 1: população</label><input type="text" id="b1" data-k="b1" placeholder="professores, docentes, teachers"></div>
+<div><label for="b2">Bloco 2: interesse</label><input type="text" id="b2" data-k="b2" placeholder="chatbot, inteligência artificial"></div>
+<div><label for="b3">Bloco 3: contexto</label><input type="text" id="b3" data-k="b3" placeholder="ensino básico, escola pública"></div>
+<div><label for="db">Base de dados</label><select id="db" data-k="db"><option value="gen">Genérica</option><option value="scopus">Scopus</option><option value="wos">Web of Science</option><option value="pubmed">PubMed</option></select></div>
+</div>
+<div class="pbox"><div class="ph"><b>String gerada</b><button class="cp" data-c="so">Copiar</button></div><pre id="so"></pre></div>
+<div class="pbox"><div class="ph"><b>Prompt para ampliar a string com IA</b><button class="cp" data-c="ps">Copiar</button></div><pre id="ps" data-t="Atue como bibliotecário especialista em revisões sistemáticas.&#10;Pergunta: {meld}&#10;Blocos atuais: (1) {b1}; (2) {b2}; (3) {b3}. Base: {db}.&#10;&#10;1) Sugira sinônimos, variações em inglês e português, termos controlados (DeCS ou MeSH) e truncamentos com *.&#10;2) Monte a string final com OR dentro dos blocos e AND entre eles.&#10;3) Entregue uma versão para cada base: Scopus, Web of Science, PubMed e SciELO.&#10;4) Aponte termos que podem trazer ruído.&#10;Explique cada escolha em uma frase."></pre></div>
+</div>
+<div class="card"><h3>Pegar os 5 primeiros</h3>
+<p>Antes da busca completa, faça um teste piloto: rode a string e anote os <b>5 primeiros resultados</b> de cada ferramenta. Se os 5 forem relevantes, a string está boa. Se não, ajuste os termos e teste de novo.</p>
+<div class="warn">Abra cada estudo e confira se o DOI e os autores existem. Ferramentas de IA podem listar artigos que não existem.</div>
+<div class="tw"><table><thead><tr><th>#</th><th>Título</th><th>Ano</th><th>Decisão</th></tr></thead><tbody id="f5"></tbody></table></div>
+<div class="pbox"><div class="ph"><b>Prompt para triagem do piloto</b><button class="cp" data-c="pf5">Copiar</button></div><pre id="pf5" data-t="Critérios de inclusão e exclusão: [COLE AQUI OS CRITÉRIOS]&#10;Pergunta: {meld}&#10;Abaixo estão título e resumo de 5 estudos. Para cada um, diga INCLUIR, EXCLUIR ou DÚVIDA, citando qual critério justifica. Use apenas o texto fornecido.&#10;[COLE OS 5 RESUMOS]"></pre></div>
+</div>
+</template>
+
+<div id="cycle"></div>
+
+<section class="sec" id="sx" data-nav="10. Salvar documento"><span class="tag">Final</span><h2>Salve seu documento Word</h2><p class="lead">O arquivo reúne, etapa por etapa, a sua versão inicial, a versão melhorada e os prompts usados. Ele ajuda você a mostrar ao orientador como usou a IA e serve de base para a declaração de uso de IA.</p><div class="warn">Etapas que você deixou em branco aparecem no documento como “não preenchido”.</div><p><button class="cp" id="bd" style="font-size:.9rem;padding:10px 16px">Salvar como Word (.docx)</button> <button class="cp" id="bc" style="font-size:.9rem;padding:10px 16px">Copiar tudo como texto</button></p><p class="hint" id="xs" role="status"></p></section>
+
+<footer class="rule"><b>Para o artigo:</b> registre a string final, a data da busca e a base. Inclua uma declaração de uso de IA, informando ferramenta, finalidade e que todo o conteúdo foi conferido por você.</footer>
+</main>
+</div>
+<script>
+const STEPS=[
+{t:"Estruturar a escrita",tl:[["ChatGPT","https://chatgpt.com"],["Gemini","https://gemini.google.com"],["Claude","https://claude.ai"]],d:"Organize ideias e crie o esqueleto.",x:"Peça à IA um esqueleto com Introdução, Método, Resultados, Discussão e Conclusão. Ela organiza, mas não preenche resultados que você ainda não tem.",h:"Cole seu rascunho de título, pergunta norteadora, objetivos e tópicos do artigo.",p:"Você é orientador de revisão sistemática (PRISMA 2020).\nMeu rascunho inicial (título, pergunta e objetivos): {ini}\n\nMonte o esqueleto do artigo com 2 a 3 tópicos por seção (Introdução, Método, Resultados, Discussão, Conclusão). Marque o que depende de dados que ainda não tenho. Não preencha resultados.",c:["Esqueleto do artigo criado","Revisei o esqueleto com meu orientador ou com minhas anotações"]},
+{t:"Buscar artigos",tl:[["Consensus","https://consensus.app"],["Elicit","https://elicit.com"],["SciSpace","https://typeset.io"]],d:"Encontre estudos reais.",x:"Use a string da seção abaixo nas bases e nas ferramentas de IA. Depois baixe os PDFs e confira cada referência na fonte original.",h:"Cole sua string de busca inicial. Na versão melhorada, cole a string final, depois do teste dos 5 primeiros.",p:"Minha pergunta norteadora: {meld}\nMinha string de busca inicial: {ini}\n\nListe estudos reais que respondem a esta pergunta, com autores, ano, periódico e DOI. Indique o desenho de cada estudo. Se não tiver certeza de que um estudo existe, avise.",c:["String testada com os 5 primeiros","Registrei base, data e string final","Conferi os DOIs de cada estudo"],ex:1},
+{t:"Organizar PDFs",tl:[["ChatPDF","https://www.chatpdf.com"],["NotebookLM","https://notebooklm.google.com"],["SciSpace","https://typeset.io"]],d:"Tire dúvidas dos PDFs que você enviou.",x:"Envie os PDFs e pergunte só sobre eles. Assim a resposta vem do texto real, e você pode pedir a página de cada informação.",h:"Cole as perguntas que você quer fazer aos PDFs. Na versão melhorada, cole as respostas que você conferiu no texto.",p:"Estou enviando PDFs. Minhas dúvidas iniciais são: {ini}\n\nCom base apenas nos PDFs enviados, responda: qual é a amostra, o método e o principal desfecho de cada estudo? Cite a página. Se algo não estiver no texto, escreva “não consta”.",c:["PDFs nomeados e salvos em uma pasta","Conferi as respostas no texto original"]},
+{t:"Fichar artigos",tl:[["NotebookLM","https://notebooklm.google.com"],["Elicit","https://elicit.com"],["SciSpace","https://typeset.io"]],d:"Resuma e extraia dados de cada artigo.",x:"Fichar é preencher a mesma tabela para todos os estudos. Isso permite comparar. Confira cada célula contra o PDF.",h:"Cole a ficha de um artigo que você mesmo preencheu. Na versão melhorada, cole a ficha revisada.",p:"Esta é a ficha que preenchi sozinho para um artigo: {ini}\n\nCompare com o PDF e preencha a mesma tabela: autor e ano, país, desenho do estudo, amostra, intervenção, desfecho, principal resultado e limitações. Use somente o texto do PDF e escreva “não consta” quando faltar dado. Aponte onde minha ficha diverge.",c:["Tabela de extração padronizada","Revisei as células com dados numéricos"]},
+{t:"Analisar dados",tl:[["ATLAS.ti","https://atlasti.com"],["Google Colab","https://colab.research.google.com"],["SciSpace","https://typeset.io"]],d:"Rode análises estatísticas e qualitativas.",x:"Para síntese qualitativa, codifique os trechos em categorias. Para dados numéricos, peça código e rode você mesmo no Colab.",h:"Descreva sua análise inicial ou suas categorias. Na versão melhorada, cole a análise final que você entendeu e conferiu.",p:"Minha análise inicial dos dados extraídos: {ini}\n\nSugira se a síntese deve ser narrativa ou temática, proponha categorias de análise e escreva código em Python (pandas) que gere frequências por ano, país e desenho de estudo. Explique cada linha do código.",c:["Defini o tipo de síntese","Rodei e entendi o código de análise"]},
+{t:"Escrever",tl:[["ChatGPT","https://chatgpt.com"],["Claude","https://claude.ai"]],d:"A primeira versão é sua. A IA só sugere.",x:"Escreva você mesmo cada seção. Depois use a IA como leitora crítica. Lembre: resultados descrevem os dados, a discussão interpreta. Nunca peça à IA para criar resultados.",h:"Cole seu parágrafo ou sua seção, escrito por você.",p:"Escrevi este texto:\n{ini}\n\nSem reescrever, aponte lacunas no argumento, afirmações sem fonte e sugestões de ordem das ideias. Não crie citações nem resultados.",c:["Primeira versão escrita por mim","Separei resultados de discussão"]},
+{t:"Formatar referências",tl:[["Zotero","https://www.zotero.org"],["Mendeley","https://www.mendeley.com"],["MyBib","https://www.mybib.com"]],d:"Organize fontes já conferidas por você.",x:"Importe apenas fontes que você já abriu e leu. Os gerenciadores formatam em ABNT ou Vancouver a partir do DOI.",h:"Cole as referências como estavam. Na versão melhorada, cole a lista formatada e conferida.",p:"Formate estas referências em ABNT: {ini}\nAponte os campos ausentes. Não complete dados que eu não forneci.",c:["Todas as referências conferidas","Citações do texto batem com a lista"]},
+{t:"Revisar",tl:[["Clarice.ai","https://clarice.ai"],["ChatGPT","https://chatgpt.com"],["Claude","https://claude.ai"]],d:"Peça sugestões de clareza e gramática.",x:"Peça uma lista de alterações em vez do texto reescrito. Assim você decide o que aceitar e mantém sua autoria.",h:"Cole o trecho antes da revisão. Na versão melhorada, cole o trecho final.",p:"Revise gramática e clareza do trecho abaixo, mantendo meu estilo e o sentido original. Liste cada alteração em uma tabela com original, sugestão e motivo.\n{ini}",c:["Aceitei só o que concordo","Incluí a declaração de uso de IA"]}];
+const DECL="Declaração de uso de IA (modelo): Utilizei [FERRAMENTAS] para [FINALIDADES]. Todo o conteúdo gerado foi conferido por mim, e a responsabilidade pelo texto é minha.";
+let S={};try{S=JSON.parse(localStorage.getItem('revsis-v2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('revsis-v2',JSON.stringify(S))}catch(e){}};
+const triad=(id,h)=>`<div class="card"><h3>Seu trabalho nesta etapa</h3><label for="ini${id}">Versão inicial (a sua, antes da IA)</label><p class="hint">${h}</p><textarea id="ini${id}" data-k="ini${id}"></textarea><label for="mel${id}">Versão melhorada (depois de usar a IA e conferir)</label><p class="hint">Cole aqui o resultado que você revisou e aprovou.</p><textarea id="mel${id}" data-k="mel${id}"></textarea><label for="pu${id}">Prompt que você realmente usou (opcional)</label><p class="hint">Se você alterou o prompt de exemplo, cole aqui a versão usada. Em branco, o documento usará o prompt de exemplo.</p><textarea id="pu${id}" data-k="pu${id}"></textarea></div>`;
+const cy=document.getElementById('cycle');
+STEPS.forEach((s,i)=>{const n=i+1;
+cy.insertAdjacentHTML('beforeend',`<section class="sec" id="c${n}" data-nav="${String(n+1).padStart(2,'0')}. ${s.t}"><span class="tag">Ciclo ${n} de 8</span><h2>${s.t}</h2><p class="lead">${s.d}</p><div class="tools">${s.tl.map(t=>`<a class="chip" href="${t[1]}" target="_blank" rel="noopener">${t[0]} ↗</a>`).join('')}</div><p>${s.x}</p><div class="ex" ${s.ex?'':'hidden'}></div><div class="pbox"><div class="ph"><b>Prompt de exemplo</b><button class="cp" data-c="p${n}">Copiar</button></div><pre id="p${n}"></pre></div>${triad(n,s.h)}<div class="chk">${s.c.map((c,j)=>`<label><input type="checkbox" data-k="ck${n}_${j}" data-ck>${c}</label>`).join('')}</div></section>`);
+const pre=document.getElementById('p'+n);pre.dataset.t=s.p;pre.dataset.s=n;
+if(s.ex){document.querySelector('#c'+n+' .ex').outerHTML=document.getElementById('extra2').innerHTML}});
+document.getElementById('s1').insertAdjacentHTML('beforeend',triad('d','Cole sua pergunta norteadora e sua delimitação iniciais. Na versão melhorada, cole a pergunta final que você escolheu.'));
+const f5=document.getElementById('f5');
+for(let i=1;i<=5;i++)f5.insertAdjacentHTML('beforeend',`<tr><td>${i}</td><td><input type="text" aria-label="Título ${i}" data-k="ft${i}"></td><td><input type="text" aria-label="Ano ${i}" data-k="fa${i}" style="width:80px"></td><td><select aria-label="Decisão ${i}" data-k="fd${i}"><option value="">Escolher</option><option>Incluir</option><option>Excluir</option><option>Dúvida</option></select></td></tr>`);
+document.querySelectorAll('[data-k]').forEach(e=>{const v=S[e.dataset.k];if(v!==undefined){if(e.type==='checkbox')e.checked=!!v;else e.value=v}});
+const FB={ini:'COLE AQUI SUA VERSÃO INICIAL',meld:'PERGUNTA NORTEADORA MELHORADA, DA SEÇÃO 01',tema:'TEMA GERAL',po:'POPULAÇÃO',in:'INTERESSE',co:'CONTEXTO',de:'DESFECHO',jan:'PERÍODO E IDIOMAS',b1:'BLOCO 1',b2:'BLOCO 2',b3:'BLOCO 3'};
+const fill=(t,s)=>t.replace(/\{(\w+)\}/g,(m,k)=>{if(k==='db')return S.db||'genérica';const v=(S[k==='ini'?'ini'+s:k]||'').trim();return v||'['+(FB[k]||k.toUpperCase())+']'});
+const mk=(v,db)=>{const t=v.split(',').map(x=>x.trim()).filter(Boolean).map(x=>{x=/\s/.test(x)?`"${x}"`:x;return db==='pubmed'?x+'[tiab]':x});return t.length?'('+t.join(' OR ')+')':''};
+function refresh(){const V=k=>(S[k]||'').trim();
+document.querySelectorAll('pre[data-t]').forEach(p=>{p.textContent=fill(p.dataset.t,p.dataset.s)});
+const db=V('db')||'gen';let j=['b1','b2','b3'].map(k=>mk(V(k),db)).filter(Boolean).join(' AND ');
+if(j){if(db==='scopus')j='TITLE-ABS-KEY('+j+')';if(db==='wos')j='TS=('+j+')'}
+const so=document.getElementById('so');if(so)so.textContent=j||'Preencha os blocos acima para gerar a string.';
+const ck=[...document.querySelectorAll('[data-ck]')];const pc=Math.round(100*ck.filter(c=>c.checked).length/ck.length);
+document.getElementById('pt').textContent=pc+'%';document.getElementById('pf').style.width=pc+'%'}
+async function clip(t){try{await navigator.clipboard.writeText(t)}catch(x){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(y){}a.remove()}}
+function flash(b,m){const o=b.textContent;b.textContent=m;setTimeout(()=>b.textContent=o,1400)}
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;S[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;save();refresh()});
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp[data-c]');if(!b)return;await clip(document.getElementById(b.dataset.c).textContent);flash(b,'Copiado!')});
+function gather(){const V=k=>(S[k]||'').trim();const G=id=>document.getElementById(id).textContent;
+const pr=(label,id,uk)=>({label,text:(uk&&V(uk))||G(id)});
+const info=[['Tema','tema'],['População','po'],['Interesse','in'],['Contexto','co'],['Desfecho','de'],['Período e idiomas','jan']].filter(a=>V(a[1])).map(a=>a[0]+': '+V(a[1]));
+const out=[{title:'Delimitação da pesquisa',info,ini:V('inid'),mel:V('meld'),pr:[pr('Prompt de delimitação','pd','pud')]}];
+STEPS.forEach((s,i)=>{const n=i+1;const p=[pr('Prompt da etapa','p'+n,'pu'+n)];let inf=[];
+if(n===2){p.push(pr('Prompt para ampliar a string','ps'),pr('Prompt de triagem do piloto','pf5'));inf=['String gerada: '+G('so')]}
+out.push({title:n+'. '+s.t,info:inf,ini:V('ini'+n),mel:V('mel'+n),pr:p})});return out}
+const NP='(não preenchido)';
+function toText(){const L=['REVISÃO SISTEMÁTICA: VERSÕES E PROMPTS','Gerado em '+new Date().toLocaleDateString('pt-BR'),''];
+gather().forEach(g=>{L.push('== '+g.title+' ==');g.info.forEach(i=>L.push(i));L.push('','VERSÃO INICIAL',g.ini||NP,'','VERSÃO MELHORADA',g.mel||NP,'','PROMPTS USADOS');g.pr.forEach(p=>L.push(p.label+':',p.text,''));L.push('')});L.push(DECL);return L.join('\n')}
+function toDocx(){const D=window.docx;const ch=[];
+const para=(t,mono)=>String(t).split('\n').map(l=>new D.Paragraph({spacing:{after:80},children:[new D.TextRun({text:l,size:mono?20:22,...(mono?{font:'Consolas'}:{})})]}));
+const h=(t,l)=>new D.Paragraph({text:t,heading:l});const H=D.HeadingLevel;
+ch.push(h('Revisão sistemática: versões e prompts',H.TITLE),...para('Gerado em '+new Date().toLocaleDateString('pt-BR')));
+gather().forEach(g=>{ch.push(h(g.title,H.HEADING_1));g.info.forEach(i=>ch.push(...para(i)));
+ch.push(h('Versão inicial',H.HEADING_2),...para(g.ini||NP),h('Versão melhorada',H.HEADING_2),...para(g.mel||NP),h('Prompts usados',H.HEADING_2));
+g.pr.forEach(p=>ch.push(new D.Paragraph({children:[new D.TextRun({text:p.label,bold:true})]}),...para(p.text,true)))});
+ch.push(h('Declaração de uso de IA',H.HEADING_1),...para(DECL));
+return D.Packer.toBlob(new D.Document({sections:[{children:ch}]}))}
+async function saveDoc(){const st=document.getElementById('xs');st.textContent='Preparando o arquivo...';
+try{if(!window.docx)throw 0;const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+if(!dl){st.textContent='O salvamento direto não está disponível aqui. Use o botão “Copiar tudo” e cole no Word.';return}
+await dl.save({filename:'revisao-sistematica-versoes-e-prompts.docx',data:await toDocx()});st.textContent='Arquivo salvo.'}
+catch(e){st.textContent=e&&e.code==='declined'?'Você cancelou o salvamento.':'Não foi possível gerar o arquivo. Use o botão “Copiar tudo”.'}}
+document.getElementById('bd').addEventListener('click',saveDoc);
+document.getElementById('bc').addEventListener('click',async e=>{await clip(toText());flash(e.currentTarget,'Copiado!')});
+const nav=document.getElementById('nav');const secs=[...document.querySelectorAll('section[data-nav]')];
+secs.forEach(s=>nav.insertAdjacentHTML('beforeend',`<li><a href="#${s.id}" data-id="${s.id}">${s.dataset.nav}</a></li>`));
+const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===x.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>io.observe(s));
+refresh();
+</script>
+</body>
+</html>
